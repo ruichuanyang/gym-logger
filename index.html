@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="健身记录" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>健身记录 · 极简做组器</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%230b0f17'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23151c28' stroke='%2322c55e' stroke-opacity='0.35' stroke-width='3'/%3E%3Cg fill='url(%23g)'%3E%3Crect x='30' y='62' width='16' height='56' rx='6'/%3E%3Crect x='49' y='50' width='18' height='80' rx='7'/%3E%3Crect x='67' y='81' width='46' height='18' rx='5'/%3E%3Crect x='113' y='50' width='18' height='80' rx='7'/%3E%3Crect x='134' y='62' width='16' height='56' rx='6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322c55e'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%230b0f17'/%3E%3Crect x='10' y='10' width='160' height='160' rx='32' fill='%23151c28' stroke='%2322c55e' stroke-opacity='0.35' stroke-width='3'/%3E%3Cg fill='url(%23g)'%3E%3Crect x='30' y='62' width='16' height='56' rx='6'/%3E%3Crect x='49' y='50' width='18' height='80' rx='7'/%3E%3Crect x='67' y='81' width='46' height='18' rx='5'/%3E%3Crect x='113' y='50' width='18' height='80' rx='7'/%3E%3Crect x='134' y='62' width='16' height='56' rx='6'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E5%81%A5%E8%BA%AB%E8%AE%B0%E5%BD%95%22%2C%22short_name%22%3A%22%E5%81%A5%E8%BA%AB%E8%AE%B0%E5%BD%95%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f17%22%2C%22theme_color%22%3A%22%230b0f17%22%7D" />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #151c28;
+      --surface-2: #1d2636;
+      --surface-3: #263247;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-dim: #64748b;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      padding-top: calc(12px + var(--safe-top));
+      padding-bottom: calc(96px + var(--safe-bottom));
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 顶部概览 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      display: inline-block;
+    }
+
+    .date-text {
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      text-align: center;
+      min-width: 68px;
+    }
+
+    .stat-pill .num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-pill .lbl {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    /* 卡片通用 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    /* 部位选择栏 */
+    .part-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .part-tab {
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.08s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .part-tab:active {
+      transform: scale(0.96);
+    }
+
+    .part-tab.active {
+      background: var(--accent-soft);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #4ade80;
+    }
+
+    .part-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: none;
+    }
+
+    .part-tab.has-logs .part-dot {
+      display: inline-block;
+    }
+
+    /* 动作列表 */
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .exercise-btn {
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      line-height: 1.25;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .exercise-btn:active {
+      transform: scale(0.97);
+    }
+
+    .exercise-btn.active {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(16, 185, 129, 0.12));
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25);
+    }
+
+    .exercise-name {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .set-badge {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #052e16;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .add-exercise-btn {
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.35);
+      background: transparent;
+      color: var(--text-sub);
+      justify-content: center;
+    }
+
+    /* 休息倒计时条 */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .timer-card.running {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), var(--surface));
+    }
+
+    .timer-card.finished {
+      border-color: rgba(34, 197, 94, 0.7);
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.16), var(--surface));
+    }
+
+    .timer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .timer-label {
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .timer-display {
+      font-size: 32px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .timer-card.running .timer-display {
+      color: #fbbf24;
+    }
+
+    .timer-card.finished .timer-display {
+      color: #4ade80;
+    }
+
+    .timer-presets {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .timer-action-btn {
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sound-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sound-btn.muted {
+      color: var(--text-dim);
+      opacity: 0.65;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      border-radius: 999px;
+      transition: width 0.2s linear;
+    }
+
+    .timer-card.finished .progress-fill {
+      background: var(--accent);
+    }
+
+    /* 主操作面板：当前动作 + 重量/次数 + 完成一组 */
+    .active-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .active-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .active-part-tag {
+      font-size: 12px;
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .active-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .active-sets-count {
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      text-align: center;
+    }
+
+    .active-sets-count strong {
+      font-size: 20px;
+      color: #4ade80;
+      font-variant-numeric: tabular-nums;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .active-sets-count span {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    /* 重量与次数调节区 */
+    .control-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .control-row-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .control-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .value-display-btn {
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 32px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      padding: 0 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .value-unit {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .step-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .step-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .step-btn {
+      height: 50px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface-3);
+      color: var(--text);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.07s ease, background 0.12s ease;
+    }
+
+    .step-btn:active {
+      transform: scale(0.95);
+      background: #334155;
+    }
+
+    .step-btn.plus {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.35);
+      color: #86efac;
+    }
+
+    .step-btn.plus:active {
+      background: rgba(34, 197, 94, 0.28);
+    }
+
+    /* 完成一组大按钮 + 撤销 */
+    .primary-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .complete-btn {
+      width: 100%;
+      height: 64px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #032210;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+
+    .complete-btn:active {
+      transform: scale(0.975);
+      filter: brightness(1.08);
+    }
+
+    .undo-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .undo-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .undo-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 当前动作已做组条 */
+    .current-sets-strip {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .set-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .set-pill span {
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    /* 今日记录汇总 */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .danger-link {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .danger-link:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    .log-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .log-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .log-item-name {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .part-mini {
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+
+    .log-item-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .log-sets-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .log-set-chip {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 底部固定复制栏 */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+      z-index: 50;
+    }
+
+    .bottom-bar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+      transition: transform 0.08s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* 弹窗 */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-mask.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0 12px;
+      font-size: 16px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--accent);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-secondary {
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: var(--accent);
+      color: #052e16;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      height: 46px;
+      border-radius: 12px;
+      border: none;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 轻提示 Toast */
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .custom-del-btn {
+      font-size: 12px;
+      color: #fca5a5;
+      background: var(--danger-soft);
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部日期与今日汇总 -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-title"><span class="brand-dot"></span>健身记录</div>
+        <div class="date-text" id="todayDateText">加载中...</div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill">
+          <div class="num" id="totalSetsNum">0</div>
+          <div class="lbl">总组数</div>
+        </div>
+        <div class="stat-pill">
+          <div class="num" id="totalVolNum">0</div>
+          <div class="lbl">容量(kg)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 部位与动作选择 -->
+    <section class="card">
+      <div class="part-tabs" id="partTabs"></div>
+      <div class="exercise-grid" id="exerciseGrid"></div>
+    </section>
+
+    <!-- 组间休息倒计时 -->
+    <section class="timer-card" id="timerCard">
+      <div class="timer-top">
+        <div class="timer-left">
+          <span class="timer-label" id="timerStatusLabel">组间休息</span>
+          <span class="timer-display" id="timerDisplay">01:30</span>
+        </div>
+        <div class="timer-presets" id="timerPresets">
+          <button class="chip-btn" data-sec="60">60s</button>
+          <button class="chip-btn active" data-sec="90">90s</button>
+          <button class="chip-btn" data-sec="120">120s</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="timerProgress"></div>
+      </div>
+      <div class="timer-controls">
+        <button class="timer-action-btn" id="timerToggleBtn">开始计时</button>
+        <button class="timer-action-btn" id="timerSkipBtn">跳过 / 重置</button>
+        <button class="sound-btn" id="soundToggleBtn" title="提示音开关" aria-label="提示音开关">🔊</button>
+      </div>
+    </section>
+
+    <!-- 当前动作做组操作面板 -->
+    <section class="card">
+      <div class="active-header">
+        <div class="active-title-wrap">
+          <div class="active-part-tag" id="activePartTag">肩部</div>
+          <div class="active-title" id="activeExerciseTitle">固定器械侧平举</div>
+        </div>
+        <div class="active-sets-count">
+          <strong id="activeSetCount">0</strong>
+          <span>今日已做组</span>
+        </div>
+      </div>
+
+      <!-- 重量调节 -->
+      <div class="control-block">
+        <div class="control-row-head">
+          <span class="control-label">当前重量（点数字可手填）</span>
+          <button class="value-display-btn" id="weightDisplayBtn" type="button">
+            <span id="weightVal">20</span><span class="value-unit">kg</span>
+          </button>
+        </div>
+        <div class="step-grid-4">
+          <button class="step-btn" type="button" data-weight-delta="-5">-5</button>
+          <button class="step-btn" type="button" data-weight-delta="-2.5">-2.5</button>
+          <button class="step-btn plus" type="button" data-weight-delta="2.5">+2.5</button>
+          <button class="step-btn plus" type="button" data-weight-delta="5">+5</button>
+        </div>
+      </div>
+
+      <!-- 次数调节 -->
+      <div class="control-block">
+        <div class="control-row-head">
+          <span class="control-label">单组次数（点数字可手填）</span>
+          <button class="value-display-btn" id="repsDisplayBtn" type="button">
+            <span id="repsVal">12</span><span class="value-unit">次</span>
+          </button>
+        </div>
+        <div class="step-grid-2">
+          <button class="step-btn" type="button" data-reps-delta="-1">-1 次</button>
+          <button class="step-btn plus" type="button" data-reps-delta="1">+1 次</button>
+        </div>
+      </div>
+
+      <!-- 核心大按钮 -->
+      <div class="primary-actions">
+        <button class="complete-btn" id="completeSetBtn" type="button">✓ 完成一组 (+1)</button>
+        <button class="undo-btn" id="undoSetBtn" type="button">↩ 撤销上一组</button>
+      </div>
+
+      <!-- 当前动作已做明细 -->
+      <div class="current-sets-strip" id="currentSetsStrip"></div>
+    </section>
+
+    <!-- 今日训练明细 -->
+    <section class="card">
+      <div class="section-head">
+        <span class="section-title">今日训练记录</span>
+        <button class="danger-link" id="clearTodayBtn" type="button">清空今日记录</button>
+      </div>
+      <div class="log-list" id="logList">
+        <div class="empty-state">还没有记录，选个动作开始第一组吧</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部固定操作栏 -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <button class="copy-btn" id="copyReportBtn" type="button">📋 一键复制今日训练报告</button>
+    </div>
+  </div>
+
+  <!-- 新增自定义动作弹窗 -->
+  <div class="modal-mask" id="addModal">
+    <div class="modal-box">
+      <h3 class="modal-title">新增自定义动作</h3>
+      <p class="modal-desc">添加后会保存在本机浏览器，下次打开可直接选用。</p>
+      <div class="field">
+        <label for="newExercisePart">所属部位</label>
+        <select id="newExercisePart">
+          <option value="肩部">肩部</option>
+          <option value="背部">背部</option>
+          <option value="胸部">胸部</option>
+          <option value="腿部">腿部</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="newExerciseName">动作名称</label>
+        <input id="newExerciseName" type="text" placeholder="例如：哑铃飞鸟、保加利亚分腿蹲" maxlength="30" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelAddBtn" type="button">取消</button>
+        <button class="btn-primary" id="confirmAddBtn" type="button">保存动作</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 清空确认弹窗 -->
+  <div class="modal-mask" id="clearModal">
+    <div class="modal-box">
+      <h3 class="modal-title">确认清空今日记录？</h3>
+      <p class="modal-desc">清空后今天已记录的所有做组数据将被删除，无法恢复。自定义动作库会保留。</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelClearBtn" type="button">再想想</button>
+        <button class="btn-danger" id="confirmClearBtn" type="button">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 手动输入数值弹窗 -->
+  <div class="modal-mask" id="numModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="numModalTitle">修改数值</h3>
+      <div class="field">
+        <label id="numModalLabel" for="numModalInput">请输入数值</label>
+        <input id="numModalInput" type="number" inputmode="decimal" step="0.5" min="0" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelNumBtn" type="button">取消</button>
+        <button class="btn-primary" id="confirmNumBtn" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PARTS = ['肩部', '背部', '胸部', '腿部'];
+
+      const DEFAULT_EXERCISES = {
+        '肩部': [
+          '固定器械侧平举',
+          '坐姿器械推肩',
+          '反向蝴蝶机',
+          '龙门架低位绳索侧平举'
+        ],
+        '背部': [
+          '自重引体向上',
+          '宽握高位下拉',
+          '坐姿划船机',
+          '固定器械二头弯举'
+        ],
+        '胸部': [
+          '坐姿推胸机',
+          '上斜推胸机',
+          '蝴蝶机夹胸',
+          '绳索下压'
+        ],
+        '腿部': [
+          '深蹲',
+          '倒蹬机',
+          '俯卧/坐姿腿弯举',
+          '坐姿腿屈伸'
+        ]
+      };
+
+      const STORAGE_KEYS = {
+        LOGS_PREFIX: 'gym_logger_logs_',
+        CUSTOM_EX: 'gym_logger_custom_exercises_v1',
+        LAST_PARAMS: 'gym_logger_last_params_v1',
+        PREFS: 'gym_logger_prefs_v1'
+      };
+
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getFormattedDate() {
+        const now = new Date();
+        const weekDays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d} ${weekDays[now.getDay()]}`;
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          return JSON.parse(raw);
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // 忽略存储空间满或无痕模式异常
+        }
+      }
+
+      // 状态
+      let todayKey = getTodayKey();
+      let customExercises = loadJSON(STORAGE_KEYS.CUSTOM_EX, { '肩部': [], '背部': [], '胸部': [], '腿部': [] });
+      let lastParams = loadJSON(STORAGE_KEYS.LAST_PARAMS, {});
+      let prefs = loadJSON(STORAGE_KEYS.PREFS, {
+        restSec: 90,
+        soundOn: true,
+        selectedPart: '肩部',
+        selectedExercise: '固定器械侧平举'
+      });
+      // logs 结构: [{ id, part, exercise, weight, reps, ts }]
+      let logs = loadJSON(STORAGE_KEYS.LOGS_PREFIX + todayKey, []);
+
+      let selectedPart = PARTS.includes(prefs.selectedPart) ? prefs.selectedPart : '肩部';
+      let selectedExercise = prefs.selectedExercise || DEFAULT_EXERCISES[selectedPart][0];
+
+      // 如果选中的动作不在当前部位，回退到首个
+      function getExercisesForPart(part) {
+        const base = DEFAULT_EXERCISES[part] || [];
+        const custom = Array.isArray(customExercises[part]) ? customExercises[part] : [];
+        return [...base, ...custom];
+      }
+
+      if (!getExercisesForPart(selectedPart).includes(selectedExercise)) {
+        selectedExercise = getExercisesForPart(selectedPart)[0];
+      }
+
+      function getDefaultParamForExercise(name) {
+        if (lastParams[name]) {
+          return {
+            weight: Number(lastParams[name].weight) || 0,
+            reps: Math.max(1, Number(lastParams[name].reps) || 12)
+          };
+        }
+        if (name.includes('自重')) {
+          return { weight: 0, reps: 8 };
+        }
+        return { weight: 20, reps: 12 };
+      }
+
+      let currentWeight = getDefaultParamForExercise(selectedExercise).weight;
+      let currentReps = getDefaultParamForExercise(selectedExercise).reps;
+
+      // 倒计时状态（基于真实时间戳，防止切后台停表）
+      let restPresetSec = [60, 90, 120].includes(prefs.restSec) ? prefs.restSec : 90;
+      let soundOn = prefs.soundOn !== false;
+      let timerState = 'idle'; // idle | running | paused | finished
+      let timerTotalSec = restPresetSec;
+      let timerRemainingMs = restPresetSec * 1000;
+      let timerEndTs = 0;
+      let timerInterval = null;
+
+      // Web Audio API
+      let audioCtx = null;
+      function ensureAudioContext() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playGentleChime() {
+        if (!soundOn) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          // 柔和双音提示 (C5 -> G5 -> C6)
+          const notes = [
+            { freq: 523.25, start: 0, dur: 0.22, gain: 0.14 },
+            { freq: 659.25, start: 0.18, dur: 0.24, gain: 0.14 },
+            { freq: 783.99, start: 0.36, dur: 0.42, gain: 0.16 }
+          ];
+          notes.forEach(n => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(n.freq, now + n.start);
+            gain.gain.setValueAtTime(0.0001, now + n.start);
+            gain.gain.exponentialRampToValueAtTime(n.gain, now + n.start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.start);
+            osc.stop(now + n.start + n.dur + 0.02);
+          });
+        } catch (e) {
+          // 忽略浏览器静音策略异常
+        }
+      }
+
+      // DOM 引用
+      const todayDateText = document.getElementById('todayDateText');
+      const totalSetsNum = document.getElementById('totalSetsNum');
+      const totalVolNum = document.getElementById('totalVolNum');
+      const partTabsEl = document.getElementById('partTabs');
+      const exerciseGridEl = document.getElementById('exerciseGrid');
+
+      const timerCard = document.getElementById('timerCard');
+      const timerStatusLabel = document.getElementById('timerStatusLabel');
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerPresetsEl = document.getElementById('timerPresets');
+      const timerProgress = document.getElementById('timerProgress');
+      const timerToggleBtn = document.getElementById('timerToggleBtn');
+      const timerSkipBtn = document.getElementById('timerSkipBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+
+      const activePartTag = document.getElementById('activePartTag');
+      const activeExerciseTitle = document.getElementById('activeExerciseTitle');
+      const activeSetCount = document.getElementById('activeSetCount');
+      const weightValEl = document.getElementById('weightVal');
+      const repsValEl = document.getElementById('repsVal');
+      const completeSetBtn = document.getElementById('completeSetBtn');
+      const undoSetBtn = document.getElementById('undoSetBtn');
+      const currentSetsStrip = document.getElementById('currentSetsStrip');
+      const logListEl = document.getElementById('logList');
+      const clearTodayBtn = document.getElementById('clearTodayBtn');
+      const copyReportBtn = document.getElementById('copyReportBtn');
+
+      const addModal = document.getElementById('addModal');
+      const newExercisePart = document.getElementById('newExercisePart');
+      const newExerciseName = document.getElementById('newExerciseName');
+      const cancelAddBtn = document.getElementById('cancelAddBtn');
+      const confirmAddBtn = document.getElementById('confirmAddBtn');
+
+      const clearModal = document.getElementById('clearModal');
+      const cancelClearBtn = document.getElementById('cancelClearBtn');
+      const confirmClearBtn = document.getElementById('confirmClearBtn');
+
+      const numModal = document.getElementById('numModal');
+      const numModalTitle = document.getElementById('numModalTitle');
+      const numModalLabel = document.getElementById('numModalLabel');
+      const numModalInput = document.getElementById('numModalInput');
+      const cancelNumBtn = document.getElementById('cancelNumBtn');
+      const confirmNumBtn = document.getElementById('confirmNumBtn');
+      let numModalMode = null; // 'weight' | 'reps'
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      function formatWeight(w) {
+        const num = Math.round(Number(w) * 10) / 10;
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
+      }
+
+      function formatVolume(v) {
+        const num = Math.round(v * 10) / 10;
+        return Number.isInteger(num) ? String(num) : num.toFixed(1);
+      }
+
+      function persistState() {
+        saveJSON(STORAGE_KEYS.LOGS_PREFIX + todayKey, logs);
+        saveJSON(STORAGE_KEYS.CUSTOM_EX, customExercises);
+        saveJSON(STORAGE_KEYS.LAST_PARAMS, lastParams);
+        saveJSON(STORAGE_KEYS.PREFS, {
+          restSec: restPresetSec,
+          soundOn,
+          selectedPart,
+          selectedExercise
+        });
+      }
+
+      // 检查跨天
+      function checkDateRollover() {
+        const nowKey = getTodayKey();
+        if (nowKey !== todayKey) {
+          todayKey = nowKey;
+          logs = loadJSON(STORAGE_KEYS.LOGS_PREFIX + todayKey, []);
+          renderAll();
+        }
+        todayDateText.textContent = getFormattedDate();
+      }
+
+      // 渲染部位标签
+      function renderParts() {
+        partTabsEl.innerHTML = '';
+        PARTS.forEach(part => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const hasLogs = logs.some(item => item.part === part);
+          btn.className = 'part-tab' + (part === selectedPart ? ' active' : '') + (hasLogs ? ' has-logs' : '');
+          btn.innerHTML = `<span class="part-dot"></span><span>${part}</span>`;
+          btn.addEventListener('click', () => {
+            selectedPart = part;
+            const exList = getExercisesForPart(part);
+            if (!exList.includes(selectedExercise)) {
+              selectExercise(exList[0]);
+            } else {
+              persistState();
+              renderAll();
+            }
+          });
+          partTabsEl.appendChild(btn);
+        });
+      }
+
+      // 渲染动作网格
+      function renderExercises() {
+        exerciseGridEl.innerHTML = '';
+        const list = getExercisesForPart(selectedPart);
+        list.forEach(name => {
+          const count = logs.filter(l => l.exercise === name).length;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'exercise-btn' + (name === selectedExercise ? ' active' : '');
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'exercise-name';
+          nameSpan.textContent = name;
+          btn.appendChild(nameSpan);
+          if (count > 0) {
+            const badge = document.createElement('span');
+            badge.className = 'set-badge';
+            badge.textContent = count + '组';
+            btn.appendChild(badge);
+          }
+          btn.addEventListener('click', () => selectExercise(name));
+          exerciseGridEl.appendChild(btn);
+        });
+
+        // 新增动作按钮
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'exercise-btn add-exercise-btn';
+        addBtn.textContent = '+ 新增动作';
+        addBtn.addEventListener('click', () => {
+          newExercisePart.value = selectedPart;
+          newExerciseName.value = '';
+          addModal.classList.add('show');
+          setTimeout(() => newExerciseName.focus(), 60);
+        });
+        exerciseGridEl.appendChild(addBtn);
+      }
+
+      function selectExercise(name) {
+        selectedExercise = name;
+        const p = getDefaultParamForExercise(name);
+        currentWeight = p.weight;
+        currentReps = p.reps;
+        persistState();
+        renderAll();
+      }
+
+      function isCustomExercise(part, name) {
+        return Array.isArray(customExercises[part]) && customExercises[part].includes(name);
+      }
+
+      // 渲染当前动作面板
+      function renderActivePanel() {
+        activePartTag.textContent = selectedPart;
+        activeExerciseTitle.innerHTML = '';
+        const titleSpan = document.createElement('span');
+        titleSpan.textContent = selectedExercise;
+        activeExerciseTitle.appendChild(titleSpan);
+
+        if (isCustomExercise(selectedPart, selectedExercise)) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'custom-del-btn';
+          delBtn.textContent = '删除动作';
+          delBtn.addEventListener('click', () => {
+            customExercises[selectedPart] = customExercises[selectedPart].filter(n => n !== selectedExercise);
+            selectedExercise = getExercisesForPart(selectedPart)[0];
+            const p = getDefaultParamForExercise(selectedExercise);
+            currentWeight = p.weight;
+            currentReps = p.reps;
+            persistState();
+            renderAll();
+            showToast('已删除自定义动作');
+          });
+          activeExerciseTitle.appendChild(delBtn);
+        }
+
+        const currentExLogs = logs.filter(l => l.exercise === selectedExercise);
+        activeSetCount.textContent = String(currentExLogs.length);
+        weightValEl.textContent = formatWeight(currentWeight);
+        repsValEl.textContent = String(currentReps);
+
+        // 撤销按钮：优先撤销当前动作最后一组，如果当前动作没记录但今日有其他记录，也可撤销今日最后一组
+        if (currentExLogs.length > 0) {
+          undoSetBtn.disabled = false;
+          undoSetBtn.textContent = `↩ 撤销上一组（本动作第 ${currentExLogs.length} 组）`;
+        } else if (logs.length > 0) {
+          const lastLog = logs[logs.length - 1];
+          undoSetBtn.disabled = false;
+          undoSetBtn.textContent = `↩ 撤销上一组（${lastLog.exercise}）`;
+        } else {
+          undoSetBtn.disabled = true;
+          undoSetBtn.textContent = '↩ 撤销上一组';
+        }
+
+        // 当前动作每组明细小标签
+        currentSetsStrip.innerHTML = '';
+        currentExLogs.forEach((item, idx) => {
+          const pill = document.createElement('div');
+          pill.className = 'set-pill';
+          const wText = item.weight > 0 ? `${formatWeight(item.weight)}kg` : '自重';
+          pill.innerHTML = `<span>#${idx + 1}</span>${wText} × ${item.reps}`;
+          currentSetsStrip.appendChild(pill);
+        });
+      }
+
+      // 渲染顶部统计与今日汇总列表
+      function renderSummaryAndLogs() {
+        const totalSets = logs.length;
+        const totalVol = logs.reduce((acc, item) => acc + (item.weight * item.reps), 0);
+        totalSetsNum.textContent = String(totalSets);
+        totalVolNum.textContent = formatVolume(totalVol);
+        clearTodayBtn.disabled = totalSets === 0;
+
+        if (totalSets === 0) {
+          logListEl.innerHTML = '<div class="empty-state">还没有记录，选个动作开始第一组吧</div>';
+          return;
+        }
+
+        // 按首次出现顺序分组
+        const groups = [];
+        const map = new Map();
+        logs.forEach(item => {
+          const key = `${item.part}__${item.exercise}`;
+          if (!map.has(key)) {
+            const g = { part: item.part, exercise: item.exercise, sets: [] };
+            map.set(key, g);
+            groups.push(g);
+          }
+          map.get(key).sets.push(item);
+        });
+
+        logListEl.innerHTML = '';
+        groups.forEach(g => {
+          const vol = g.sets.reduce((s, it) => s + it.weight * it.reps, 0);
+          const itemEl = document.createElement('div');
+          itemEl.className = 'log-item';
+
+          const head = document.createElement('div');
+          head.className = 'log-item-head';
+
+          const nameDiv = document.createElement('div');
+          nameDiv.className = 'log-item-name';
+          nameDiv.innerHTML = `<span class="part-mini">${escapeHtml(g.part)}</span><span>${escapeHtml(g.exercise)}</span>`;
+
+          const metaDiv = document.createElement('div');
+          metaDiv.className = 'log-item-meta';
+          metaDiv.textContent = `${g.sets.length}组 · ${vol > 0 ? formatVolume(vol) + 'kg' : '自重'}`;
+
+          head.appendChild(nameDiv);
+          head.appendChild(metaDiv);
+
+          const setsRow = document.createElement('div');
+          setsRow.className = 'log-sets-row';
+          g.sets.forEach((s, i) => {
+            const chip = document.createElement('span');
+            chip.className = 'log-set-chip';
+            const wText = s.weight > 0 ? `${formatWeight(s.weight)}kg` : '自重';
+            chip.textContent = `${i + 1}: ${wText}×${s.reps}`;
+            setsRow.appendChild(chip);
+          });
+
+          itemEl.appendChild(head);
+          itemEl.appendChild(setsRow);
+          logListEl.appendChild(itemEl);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // 倒计时逻辑
+      function formatTimer(ms) {
+        const sec = Math.max(0, Math.ceil(ms / 1000));
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function renderTimer() {
+        timerCard.classList.remove('running', 'finished');
+        if (timerState === 'running') {
+          timerCard.classList.add('running');
+          timerStatusLabel.textContent = '休息倒计时';
+          timerToggleBtn.textContent = '暂停';
+        } else if (timerState === 'paused') {
+          timerStatusLabel.textContent = '已暂停';
+          timerToggleBtn.textContent = '继续';
+        } else if (timerState === 'finished') {
+          timerCard.classList.add('finished');
+          timerStatusLabel.textContent = '休息结束 · 准备下一组！';
+          timerToggleBtn.textContent = '重新计时';
+        } else {
+          timerStatusLabel.textContent = '组间休息';
+          timerToggleBtn.textContent = '开始计时';
+        }
+
+        timerDisplay.textContent = formatTimer(timerRemainingMs);
+        const totalMs = Math.max(1000, timerTotalSec * 1000);
+        const ratio = timerState === 'idle'
+          ? 0
+          : timerState === 'finished'
+            ? 100
+            : Math.min(100, Math.max(0, ((totalMs - timerRemainingMs) / totalMs) * 100));
+        timerProgress.style.width = ratio.toFixed(1) + '%';
+
+        Array.from(timerPresetsEl.querySelectorAll('.chip-btn')).forEach(btn => {
+          const sec = Number(btn.dataset.sec);
+          btn.classList.toggle('active', sec === restPresetSec);
+        });
+
+        soundToggleBtn.textContent = soundOn ? '🔊' : '🔇';
+        soundToggleBtn.classList.toggle('muted', !soundOn);
+      }
+
+      function startTimer(sec) {
+        clearInterval(timerInterval);
+        timerTotalSec = sec || restPresetSec;
+        timerRemainingMs = timerTotalSec * 1000;
+        timerEndTs = Date.now() + timerRemainingMs;
+        timerState = 'running';
+        renderTimer();
+        timerInterval = setInterval(tickTimer, 200);
+      }
+
+      function resumeTimer() {
+        clearInterval(timerInterval);
+        if (timerRemainingMs <= 0) {
+          startTimer(restPresetSec);
+          return;
+        }
+        timerEndTs = Date.now() + timerRemainingMs;
+        timerState = 'running';
+        renderTimer();
+        timerInterval = setInterval(tickTimer, 200);
+      }
+
+      function pauseTimer() {
+        clearInterval(timerInterval);
+        timerRemainingMs = Math.max(0, timerEndTs - Date.now());
+        timerState = 'paused';
+        renderTimer();
+      }
+
+      function resetTimer() {
+        clearInterval(timerInterval);
+        timerTotalSec = restPresetSec;
+        timerRemainingMs = restPresetSec * 1000;
+        timerState = 'idle';
+        renderTimer();
+      }
+
+      function tickTimer() {
+        if (timerState !== 'running') return;
+        const left = timerEndTs - Date.now();
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          timerRemainingMs = 0;
+          timerState = 'finished';
+          renderTimer();
+          playGentleChime();
+          if (navigator.vibrate) {
+            navigator.vibrate([120, 80, 120]);
+          }
+          showToast('休息结束，可以开始下一组啦！');
+        } else {
+          timerRemainingMs = left;
+          renderTimer();
+        }
+      }
+
+      // 页面切回前台时立即校准倒计时与日期
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          checkDateRollover();
+          if (timerState === 'running') {
+            tickTimer();
+          }
+        }
+      });
+
+      // 重量与次数按钮事件
+      document.querySelectorAll('[data-weight-delta]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.weightDelta);
+          currentWeight = Math.max(0, Math.round((currentWeight + delta) * 10) / 10);
+          lastParams[selectedExercise] = { weight: currentWeight, reps: currentReps };
+          persistState();
+          renderActivePanel();
+        });
+      });
+
+      document.querySelectorAll('[data-reps-delta]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.repsDelta);
+          currentReps = Math.max(1, currentReps + delta);
+          lastParams[selectedExercise] = { weight: currentWeight, reps: currentReps };
+          persistState();
+          renderActivePanel();
+        });
+      });
+
+      // 点击重量/次数数字手填
+      document.getElementById('weightDisplayBtn').addEventListener('click', () => {
+        numModalMode = 'weight';
+        numModalTitle.textContent = '手动输入重量 (kg)';
+        numModalLabel.textContent = '支持小数（如 12.5，自重请填 0）';
+        numModalInput.step = '0.5';
+        numModalInput.min = '0';
+        numModalInput.value = formatWeight(currentWeight);
+        numModal.classList.add('show');
+        setTimeout(() => { numModalInput.focus(); numModalInput.select(); }, 60);
+      });
+
+      document.getElementById('repsDisplayBtn').addEventListener('click', () => {
+        numModalMode = 'reps';
+        numModalTitle.textContent = '手动输入单组次数';
+        numModalLabel.textContent = '请输入大于等于 1 的整数';
+        numModalInput.step = '1';
+        numModalInput.min = '1';
+        numModalInput.value = String(currentReps);
+        numModal.classList.add('show');
+        setTimeout(() => { numModalInput.focus(); numModalInput.select(); }, 60);
+      });
+
+      cancelNumBtn.addEventListener('click', () => numModal.classList.remove('show'));
+      confirmNumBtn.addEventListener('click', () => {
+        const val = Number(numModalInput.value);
+        if (numModalMode === 'weight' && !Number.isNaN(val) && val >= 0) {
+          currentWeight = Math.round(val * 10) / 10;
+        } else if (numModalMode === 'reps' && !Number.isNaN(val) && val >= 1) {
+          currentReps = Math.round(val);
+        }
+        lastParams[selectedExercise] = { weight: currentWeight, reps: currentReps };
+        persistState();
+        renderActivePanel();
+        numModal.classList.remove('show');
+      });
+
+      // 完成一组 (+1)
+      completeSetBtn.addEventListener('click', () => {
+        checkDateRollover();
+        ensureAudioContext();
+        logs.push({
+          id: Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          part: selectedPart,
+          exercise: selectedExercise,
+          weight: currentWeight,
+          reps: currentReps,
+          ts: Date.now()
+        });
+        lastParams[selectedExercise] = { weight: currentWeight, reps: currentReps };
+        persistState();
+        renderAll();
+        startTimer(restPresetSec);
+        if (navigator.vibrate) {
+          navigator.vibrate(25);
+        }
+        const exCount = logs.filter(l => l.exercise === selectedExercise).length;
+        showToast(`已记录：${selectedExercise} 第 ${exCount} 组`);
+      });
+
+      // 撤销上一组
+      undoSetBtn.addEventListener('click', () => {
+        if (logs.length === 0) return;
+        let idx = -1;
+        for (let i = logs.length - 1; i >= 0; i--) {
+          if (logs[i].exercise === selectedExercise) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx === -1) {
+          idx = logs.length - 1;
+        }
+        const removed = logs.splice(idx, 1)[0];
+        persistState();
+        renderAll();
+        const wText = removed.weight > 0 ? `${formatWeight(removed.weight)}kg` : '自重';
+        showToast(`已撤销：${removed.exercise} (${wText}×${removed.reps})`);
+      });
+
+      // 倒计时交互
+      timerPresetsEl.addEventListener('click', e => {
+        const btn = e.target.closest('.chip-btn');
+        if (!btn) return;
+        ensureAudioContext();
+        restPresetSec = Number(btn.dataset.sec);
+        persistState();
+        if (timerState === 'running') {
+          startTimer(restPresetSec);
+        } else {
+          resetTimer();
+        }
+      });
+
+      timerToggleBtn.addEventListener('click', () => {
+        ensureAudioContext();
+        if (timerState === 'running') {
+          pauseTimer();
+        } else if (timerState === 'paused') {
+          resumeTimer();
+        } else {
+          startTimer(restPresetSec);
+        }
+      });
+
+      timerSkipBtn.addEventListener('click', () => {
+        resetTimer();
+        showToast('休息倒计时已重置');
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundOn = !soundOn;
+        persistState();
+        renderTimer();
+        if (soundOn) {
+          ensureAudioContext();
+          playGentleChime();
+          showToast('提示音已开启');
+        } else {
+          showToast('提示音已静音');
+        }
+      });
+
+      // 新增自定义动作弹窗
+      cancelAddBtn.addEventListener('click', () => addModal.classList.remove('show'));
+      confirmAddBtn.addEventListener('click', () => {
+        const part = newExercisePart.value;
+        const name = newExerciseName.value.trim();
+        if (!name) {
+          showToast('请输入动作名称');
+          return;
+        }
+        const existing = getExercisesForPart(part);
+        if (existing.includes(name)) {
+          showToast('该部位已有同名动作');
+          return;
+        }
+        if (!Array.isArray(customExercises[part])) {
+          customExercises[part] = [];
+        }
+        customExercises[part].push(name);
+        selectedPart = part;
+        selectExercise(name);
+        addModal.classList.remove('show');
+        showToast(`已新增动作：${name}`);
+      });
+
+      // 清空今日记录二次确认
+      clearTodayBtn.addEventListener('click', () => {
+        if (logs.length === 0) return;
+        clearModal.classList.add('show');
+      });
+      cancelClearBtn.addEventListener('click', () => clearModal.classList.remove('show'));
+      confirmClearBtn.addEventListener('click', () => {
+        logs = [];
+        persistState();
+        resetTimer();
+        renderAll();
+        clearModal.classList.remove('show');
+        showToast('今日训练记录已清空');
+      });
+
+      // 点击遮罩关闭弹窗
+      [addModal, clearModal, numModal].forEach(mask => {
+        mask.addEventListener('click', e => {
+          if (e.target === mask) mask.classList.remove('show');
+        });
+      });
+
+      // 生成并复制今日训练报告
+      function buildReportText() {
+        const groups = [];
+        const map = new Map();
+        logs.forEach(item => {
+          const key = `${item.part}__${item.exercise}`;
+          if (!map.has(key)) {
+            const g = { part: item.part, exercise: item.exercise, sets: [] };
+            map.set(key, g);
+            groups.push(g);
+          }
+          map.get(key).sets.push(item);
+        });
+
+        const totalSets = logs.length;
+        const totalVol = logs.reduce((s, it) => s + it.weight * it.reps, 0);
+
+        const lines = [];
+        lines.push(`【健身训练报告】${getFormattedDate()}`);
+        lines.push(`今日总计：${groups.length}个动作｜共${totalSets}组｜总容量 ${formatVolume(totalVol)} kg`);
+        lines.push('------------------------------');
+
+        groups.forEach((g, idx) => {
+          const weights = [...new Set(g.sets.map(s => s.weight > 0 ? `${formatWeight(s.weight)}kg` : '自重'))];
+          const detail = g.sets.map(s => `${s.weight > 0 ? formatWeight(s.weight) + 'kg' : '自重'}×${s.reps}`).join(' / ');
+          const exVol = g.sets.reduce((s, it) => s + it.weight * it.reps, 0);
+          lines.push(`${idx + 1}. [${g.part}] ${g.exercise}`);
+          lines.push(`   重量：${weights.join('、')}｜组数：${g.sets.length}组｜总容量：${exVol > 0 ? formatVolume(exVol) + 'kg' : '自重'}`);
+          lines.push(`   每组明细：${detail}`);
+        });
+
+        return lines.join('\n');
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {
+            // 降级到 textarea
+          }
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      copyReportBtn.addEventListener('click', async () => {
+        if (logs.length === 0) {
+          showToast('今日还没有训练记录可复制');
+          return;
+        }
+        const report = buildReportText();
+        const ok = await copyText(report);
+        if (ok) {
+          showToast('今日训练报告已复制，可直接粘贴发送！');
+        } else {
+          showToast('复制失败，请检查浏览器剪贴板权限');
+        }
+      });
+
+      function renderAll() {
+        todayDateText.textContent = getFormattedDate();
+        renderParts();
+        renderExercises();
+        renderActivePanel();
+        renderSummaryAndLogs();
+        renderTimer();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
